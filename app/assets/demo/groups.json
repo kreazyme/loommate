@@ -1,0 +1,218 @@
+{
+  "groups": [
+    {
+      "currency": "VND",
+      "members": [
+        {
+          "name": "An",
+          "active": true
+        },
+        {
+          "name": "Bình",
+          "active": true
+        },
+        {
+          "name": "Chi",
+          "active": true
+        }
+      ],
+      "locked": false,
+      "invite": true,
+      "tasks": [
+        {
+          "id": "ve",
+          "name": "Nhận vé xe cho cả nhóm",
+          "who": "An",
+          "date": "2026-12-12",
+          "done": false
+        }
+      ],
+      "wallet": [
+        {
+          "id": "ma",
+          "name": "Mã đặt phòng homestay",
+          "kind": "Mã đặt chỗ",
+          "value": "DL-3028",
+          "note": "Đưa mã tại quầy nhận phòng."
+        }
+      ],
+      "events": [
+        {
+          "id": "xe",
+          "name": "Tập trung lên xe",
+          "date": "2026-12-12",
+          "time": "07:30",
+          "place": "Bến xe An Sương",
+          "repeat": "Không lặp",
+          "remind": "Trước 30 phút",
+          "note": ""
+        },
+        {
+          "id": "nhan",
+          "name": "Nhận phòng",
+          "date": "2026-12-12",
+          "time": "14:00",
+          "place": "Homestay Đà Lạt",
+          "repeat": "Không lặp",
+          "remind": "Trước 30 phút",
+          "note": ""
+        },
+        {
+          "id": "tra",
+          "name": "Trả phòng",
+          "date": "2026-12-13",
+          "time": "11:00",
+          "place": "Homestay Đà Lạt",
+          "repeat": "Không lặp",
+          "remind": "Trước 30 phút",
+          "note": ""
+        }
+      ],
+      "tx": [
+        {
+          "id": "phong",
+          "name": "Tiền homestay",
+          "total": 1200000,
+          "paid": {
+            "An": 1200000
+          },
+          "shares": {
+            "An": 400000,
+            "Bình": 400000,
+            "Chi": 400000
+          },
+          "category": "Lưu trú",
+          "date": "2026-11-29",
+          "type": "chi"
+        },
+        {
+          "id": "an",
+          "name": "Ăn trưa",
+          "total": 300000,
+          "paid": {
+            "Bình": 300000
+          },
+          "shares": {
+            "An": 150000,
+            "Bình": 150000
+          },
+          "category": "Ăn uống",
+          "date": "2026-11-29",
+          "type": "chi"
+        }
+      ],
+      "id": "da-lat",
+      "name": "Đà Lạt cuối tuần",
+      "type": "Du lịch",
+      "period": "12–13/12/2026"
+    },
+    {
+      "currency": "VND",
+      "members": [
+        {
+          "name": "An",
+          "active": true
+        },
+        {
+          "name": "Bình",
+          "active": true
+        },
+        {
+          "name": "Chi",
+          "active": true
+        }
+      ],
+      "locked": false,
+      "invite": true,
+      "tasks": [
+        {
+          "id": "nuoc",
+          "name": "Gửi chỉ số nước",
+          "who": "Bình",
+          "date": "2026-12-15",
+          "done": false
+        }
+      ],
+      "wallet": [],
+      "events": [
+        {
+          "id": "han",
+          "name": "Hạn đóng tiền nhà",
+          "date": "2026-12-01",
+          "time": "20:00",
+          "place": "Căn hộ 302",
+          "repeat": "Hằng tháng",
+          "remind": "Trước 30 phút",
+          "note": ""
+        },
+        {
+          "id": "don",
+          "name": "Dọn khu vực chung",
+          "date": "2026-12-06",
+          "time": "09:00",
+          "place": "Căn hộ 302",
+          "repeat": "Hằng tuần",
+          "remind": "Trước 30 phút",
+          "note": ""
+        }
+      ],
+      "tx": [
+        {
+          "id": "thue",
+          "name": "Tiền nhà tháng 12",
+          "total": 6000000,
+          "paid": {
+            "An": 6000000
+          },
+          "shares": {
+            "An": 2000000,
+            "Bình": 2000000,
+            "Chi": 2000000
+          },
+          "category": "Tiền nhà",
+          "date": "2026-11-29",
+          "type": "chi"
+        },
+        {
+          "id": "dien",
+          "name": "Điện và nước",
+          "total": 600000,
+          "paid": {
+            "Bình": 600000
+          },
+          "shares": {
+            "An": 200000,
+            "Bình": 200000,
+            "Chi": 200000
+          },
+          "category": "Tiện ích",
+          "date": "2026-11-29",
+          "type": "chi"
+        }
+      ],
+      "id": "o-chung",
+      "name": "Căn hộ 302",
+      "type": "Ở chung",
+      "period": "Tháng 12/2026"
+    }
+  ],
+  "profile": {
+    "name": "An",
+    "email": "an@example.test"
+  },
+  "prefs": {
+    "schedule": true,
+    "finance": true,
+    "task": true
+  },
+  "notes": [
+    {
+      "id": "n1",
+      "title": "Nhận phòng lúc 14:00",
+      "group": "da-lat",
+      "path": "da-lat/event/nhan",
+      "read": false
+    }
+  ],
+  "signed": false
+}

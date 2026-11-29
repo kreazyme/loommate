@@ -1,0 +1,12 @@
+- generic [ref=e2]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - group:
+                  - generic [ref=e3]: Loommate
+                  - generic [ref=e5]: Chia tiền và lên lịch cùng nhóm.
+                  - button "Bắt đầu" [ref=e8]

@@ -5,7 +5,7 @@ import 'package:example_template/pages/onboarding/onboarding_page.dart';
 import 'package:example_template/pages/policy/policy_page.dart';
 import 'package:example_template/pages/splash/splash_page.dart';
 import 'package:example_template/pages/terms/terms_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRoutePaths {

@@ -1,27 +1,38 @@
-import 'package:example_template/common/app_router.dart';
-import 'package:example_template/gen/i18n/locale.dart';
-import 'package:example_template/providers/theme_provider.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'loom/application.dart';
+import 'loom/store.dart';
 
 void main() {
-  runApp(ProviderScope(child: TranslationProvider(child: const MyApp())));
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const Loommate());
 }
 
-class MyApp extends ConsumerWidget {
-  const MyApp({super.key});
-
+class Loommate extends StatefulWidget {
+  const Loommate({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = ref.watch(themeProvider);
-    return MaterialApp.router(
-      title: 'Example Template',
-      locale: TranslationProvider.of(context).flutterLocale,
-      supportedLocales: AppLocaleUtils.supportedLocales,
-      localizationsDelegates: [...GlobalMaterialLocalizations.delegates],
-      theme: theme,
-      routerConfig: appRouter,
-    );
-  }
+  State<Loommate> createState() => _LoommateState();
+}
+
+class _LoommateState extends State<Loommate> {
+  late Future<LoomStore> loading = LoomStore.load();
+  @override
+  Widget build(BuildContext context) => FutureBuilder<LoomStore>(
+    future: loading,
+    builder: (context, snapshot) {
+      final store = snapshot.data;
+      if (store != null) return LoomApp(store: store);
+      return MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: snapshot.hasError
+                ? TextButton(
+                    onPressed: () => setState(() => loading = LoomStore.load()),
+                    child: const Text('Không thể mở dữ liệu · Thử lại'),
+                  )
+                : const CircularProgressIndicator(),
+          ),
+        ),
+      );
+    },
+  );
 }
