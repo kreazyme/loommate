@@ -11,7 +11,7 @@
 
 - **Entry:** Standard `lib/main.dart`.
 - **Layers:** Presentation (Widgets), Domain (Logic), Data (Repo/API).
-- **Features:** Group by feature (e.g., `lib/features/login/`) for scalable apps.
+- **Features:** Organize each screen in `lib/pages/<screen>/` with `<screen>_page.dart`, `<screen>_provider.dart`, and `widgets/`. Follow the repository AGENTS.md for shared code.
 - **SOLID:** strictly enforced.
 - **State Management:**
   - **Pattern:** Separate UI state (ephemeral) from App state.

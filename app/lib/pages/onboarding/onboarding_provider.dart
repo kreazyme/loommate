@@ -1,0 +1,1 @@
+const onboardingTitle = 'Onboarding Page';

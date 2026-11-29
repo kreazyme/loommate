@@ -1,3 +1,4 @@
+import 'home_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatelessWidget {
@@ -5,6 +6,6 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('Home Page')));
+    return const Scaffold(body: Center(child: Text(homeTitle)));
   }
 }

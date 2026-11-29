@@ -1,20 +1,24 @@
-import 'package:example_template/loom/application.dart';
-import 'package:example_template/loom/store.dart';
+import 'package:example_template/data/ledger.dart';
+import 'package:example_template/application.dart';
+import 'package:example_template/data/record_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:example_template/data/repositories/demo_loom_repository.dart';
+import 'package:example_template/providers/loom_data_provider.dart';
+import 'package:example_template/data/event_recurrence.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  late LoomStore store;
+  late DemoLoomRepository repository;
+  late LoomDataProvider store;
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
-    store = await LoomStore.load();
+    repository = DemoLoomRepository();
+    store = await LoomDataProvider.load(repository);
   });
   Future<void> launch(WidgetTester t, {bool signed = true}) async {
-    store.data['signed'] = signed;
-    await t.pumpWidget(LoomApp(store: store));
+    await store.change((data) => data['signed'] = signed);
+    await t.pumpWidget(LoomApp(dataProvider: store));
     await t.pumpAndSettle();
   }
 
@@ -53,8 +57,9 @@ void main() {
   testWidgets('Split a meal then settle without increasing group spending', (
     t,
   ) async {
-    final g = rows(store.data, 'groups').first;
-    rows(g, 'tx').clear();
+    await store.change(
+      (data) => rows(rows(data, 'groups').first, 'tx').clear(),
+    );
     await launch(t);
     await route(t, '/g/da-lat/transaction');
     await t.enterText(find.byKey(const ValueKey('name')), 'Bữa ăn');
@@ -73,7 +78,7 @@ void main() {
       rows(current(), 'tx').where((t) => t['type'] == 'chi').single['total'],
       300000,
     );
-    final restored = await LoomStore.load();
+    final restored = await LoomDataProvider.load(repository);
     expect(balances(rows(restored.data, 'groups').first), balances(current()));
   });
   testWidgets(
@@ -203,7 +208,7 @@ void main() {
     },
   );
   test('Currency conversion preserves transaction and ledger totals', () {
-    final g = rows(store.data, 'groups').first;
+    final g = clone(rows(store.data, 'groups').first);
     convertLedger(g, 'USD', '0.00004');
     expect(rows(g, 'tx').first['total'], 4800);
     for (final tx in rows(g, 'tx')) {

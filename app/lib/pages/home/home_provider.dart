@@ -1,0 +1,1 @@
+const homeTitle = 'Home Page';

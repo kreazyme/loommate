@@ -1,5 +1,6 @@
+import 'splash_provider.dart';
 import 'package:example_template/common/app_router.dart';
-import 'package:example_template/providers/local_data_provider.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,17 +19,15 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     init();
   }
 
-  void init() {
-    final onboarding = ref.read(localDataProvider).onboarding;
-    onboarding.saveData(true);
-    Future.delayed(const Duration(seconds: 2), () {
-      onboarding.getData().then((isOnboarded) {
-        if (!mounted) return;
-        context.go(
-          isOnboarded == true ? AppRoutePaths.home : AppRoutePaths.onboarding,
-        );
-      });
-    });
+  Future<void> init() async {
+    final onboarding = ref.read(splashOnboardingProvider);
+    await onboarding.markComplete();
+    await Future<void>.delayed(const Duration(seconds: 2));
+    if (!mounted) return;
+    final complete = await onboarding.isComplete();
+    if (mounted) {
+      context.go(complete ? AppRoutePaths.home : AppRoutePaths.onboarding);
+    }
   }
 
   @override

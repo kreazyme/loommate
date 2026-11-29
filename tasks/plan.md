@@ -25,7 +25,7 @@ Mốc bàn giao đầu tiên là một nhóm có thể ghi khoản chi, xem ai c
 
 ## Tổ chức và kiểm tra trên thiết bị
 
-- Bắt đầu từ `loommate/lib/main.dart`. Đặt điều hướng và theme trong `lib/app/`, thành phần dùng chung trong `lib/shared/`, màn hình theo nghiệp vụ trong `lib/features/`. Danh sách, chi tiết và biểu đồ đọc chung dữ liệu nhóm. Dùng cùng phép tính cho số dư và biểu đồ để kết quả khớp sau mỗi lần lưu.
+- Bắt đầu từ `app/lib/main.dart`. Đặt điều hướng trong `lib/application.dart`, theme và thành phần dùng chung trong `lib/common/`. Mỗi màn hình có thư mục `lib/pages/<screen>/` chứa file page, file provider và thư mục `widgets/`. Danh sách, chi tiết và biểu đồ đọc chung dữ liệu nhóm. Dùng cùng phép tính cho số dư và biểu đồ để kết quả khớp sau mỗi lần lưu.
 - Mỗi danh sách cần trạng thái đang tải, trống và lỗi có thể thử lại. Biểu mẫu giữ dữ liệu khi lưu lỗi và chặn bấm lưu hai lần. Kiểm tra quay lại sau khi chỉnh sửa, bàn phím che nút lưu, tên nhóm dài, số tiền lớn và cỡ chữ trợ năng. Nhãn “cần trả” và “được nhận” phải đọc được cả khi người dùng khó phân biệt màu.
 - Trong `loommate/`, chạy `fvm flutter analyze` và `fvm flutter test` từng đợt. Thay bài kiểm tra bộ đếm mẫu bằng kiểm tra luồng mở app. Dùng widget test cho biểu mẫu, tab, trạng thái chỉ đọc và hai kịch bản nghiệm thu trên.
 - Trên iOS và Android, kiểm tra camera được cấp hoặc bị từ chối quyền, ảnh thiếu QR, QR mời hết hiệu lực và thao tác quay lại từ bộ quét. Nghiệm thu UI bằng nhắc hẹn mẫu trước. Khi nối dịch vụ, kiểm tra riêng việc nhận thông báo thật và mở đúng hoạt động khi app đang đóng.

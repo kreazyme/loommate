@@ -1,0 +1,1 @@
+const welcomeDestination = '/login';

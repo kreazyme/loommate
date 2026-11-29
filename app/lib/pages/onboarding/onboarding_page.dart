@@ -1,3 +1,4 @@
+import 'onboarding_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingPage extends StatelessWidget {
@@ -5,6 +6,6 @@ class OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('Onboarding Page')));
+    return const Scaffold(body: Center(child: Text(onboardingTitle)));
   }
 }
